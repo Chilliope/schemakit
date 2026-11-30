@@ -1,0 +1,30 @@
+{
+    "name": "schemakit",
+    "version": "1.0.0",
+    "description": "A lightweight MySQL schema builder for Node.js",
+    "type": "module",
+    "main": "./src/index.js",
+    "exports": {
+        ".": "./src/index.js"
+    },
+    "bin": {
+        "schemakit": "./bin/schemakit.js"
+    },
+    "scripts": {
+        "dev": "node index.js",
+        "schemakit": "node ./bin/schemakit.js",
+        "test:query": "node test-query.js",
+        "test:model": "node test-model.js",
+        "test:hydration": "node test-hydration.js",
+        "test:relationship": "node test-relationship.js",
+        "test:eager": "node test-eager-loading.js",
+        "test:transaction": "node test-transaction.js",
+        "test:security": "node test-security.js",
+        "test:schema-security": "node test-schema-security.js",
+        "test:lock": "node test-lock.js",
+        "test:schema-functional": "node test-schema-functional.js"
+    },
+    "dependencies": {
+        "mysql2": "^3.15.0"
+    }
+}
