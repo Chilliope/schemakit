@@ -611,3 +611,10 @@ The package's test scripts are listed in `package.json`. Several tests require a
 ## License
 
 No license file is currently included in this repository. Check the repository owner for licensing and reuse terms before redistributing SchemaKit.
+
+## Author
+
+**Erlang Andriyanputra**
+
+- Instagram: [@almostnovember.wav](https://www.instagram.com/almostnovember.wav/)
+- Email: [chilliope48@gmail.com](mailto:chilliope48@gmail.com)
