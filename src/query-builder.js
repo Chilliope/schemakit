@@ -26,6 +26,48 @@ function wrapIdentifier(identifier) {
     .join(".");
 }
 
+// Supports safe column aliases, e.g. "users.name as author_name".
+function wrapSelectColumn(column) {
+  if (typeof column !== "string") {
+    throw new Error("Selected column must be a string.");
+  }
+
+  const match = column.trim().match(/^(.+?)\\s+as\\s+([a-zA-Z_][a-zA-Z0-9_]*)$/i);
+
+  if (!match) {
+    return wrapIdentifier(column);
+  }
+
+  const sourceColumn = match[1].trim();
+  const alias = match[2];
+
+  return `${wrapIdentifier(sourceColumn)} AS ${wrapIdentifier(alias)}`;
+}
+  if (typeof identifier !== "string" || !identifier.trim()) {
+    throw new Error("SQL identifier must be a non-empty string.");
+  }
+
+  if (identifier === "*") {
+    return "*";
+  }
+
+  const parts = identifier.split(".");
+
+  return parts
+    .map((part) => {
+      if (part === "*") {
+        return "*";
+      }
+
+      if (!/^[a-zA-Z_][a-zA-Z0-9_]*$/.test(part)) {
+        throw new Error(`Invalid SQL identifier: ${identifier}`);
+      }
+
+      return `\`${part}\``;
+    })
+    .join(".");
+}
+
 const operators = ["=", "!=", "<>", ">", "<", ">=", "<=", "LIKE", "NOT LIKE"];
 
 export class QueryBuilder {
@@ -372,7 +414,7 @@ export class QueryBuilder {
 
   buildSelect() {
     const selectedColumns = this.hasExplicitSelect
-      ? this.columns.map((column) => wrapIdentifier(column))
+      ? this.columns.map((column) => wrapSelectColumn(column))
       : [];
 
     const aggregateColumns = this.aggregates.map((aggregate) => {
@@ -441,7 +483,7 @@ export class QueryBuilder {
 
   buildCountQuery() {
     const selectedColumns = this.hasExplicitSelect
-      ? this.columns.map((column) => wrapIdentifier(column))
+      ? this.columns.map((column) => wrapSelectColumn(column))
       : [];
 
     const aggregateColumns = this.aggregates.map((aggregate) => {
