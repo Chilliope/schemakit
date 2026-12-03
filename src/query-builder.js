@@ -18,10 +18,10 @@ function wrapIdentifier(identifier) {
       }
 
       if (!/^[a-zA-Z_][a-zA-Z0-9_]*$/.test(part)) {
-        throw new Error(\`Invalid SQL identifier: \${identifier}\`);
+        throw new Error(`Invalid SQL identifier: ${identifier}`);
       }
 
-      return \`\`\${part}\`\`;
+      return `\`${part}\``;
     })
     .join(".");
 }
@@ -41,8 +41,9 @@ function wrapSelectColumn(column) {
   const sourceColumn = match[1].trim();
   const alias = match[2];
 
-  return \`\${wrapIdentifier(sourceColumn)} AS \${wrapIdentifier(alias)}\`;
+  return `${wrapIdentifier(sourceColumn)} AS ${wrapIdentifier(alias)}`;
 }
+
 
 const operators = ["=", "!=", "<>", ">", "<", ">=", "<=", "LIKE", "NOT LIKE"];
 
