@@ -39,6 +39,12 @@ export class Database {
       queueLimit: 0,
     });
 
+    // Keep every MySQL session in UTC so UTC_TIMESTAMP() and TIMESTAMP
+    // columns use the same timezone, regardless of the server's local zone.
+    pool.on("connection", (connection) => {
+      connection.query("SET time_zone = '+00:00'");
+    });
+
     this.pool = pool;
 
     try {
