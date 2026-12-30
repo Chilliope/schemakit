@@ -30,6 +30,10 @@ export class Database {
       user: config.user,
       password: config.password ?? "",
       database: config.database,
+      // Treat MySQL DATE, DATETIME, and TIMESTAMP values as UTC.
+      // The API stores UTC values and the frontend converts them to each
+      // user's local timezone.
+      timezone: "Z",
       waitForConnections: true,
       connectionLimit: config.connectionLimit ?? 10,
       queueLimit: 0,
